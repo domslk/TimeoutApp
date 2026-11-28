@@ -24,8 +24,8 @@ struct VerifyEmailView: View {
                 .foregroundStyle(Color(hex: 0x9c9c9c))
                 .padding(.bottom, 20)
 
-            customTextField(label: "code", placeholder: "123456", type: .number, text: $code)
-
+            //customTextField(label: "code", placeholder: "123456", type: .number, text: $code)
+            CodeField(code: $code)
             if let errorText {
                 Text(errorText)
                     .font(.custom("BricolageGrotesque-Regular", size: 13))
@@ -37,6 +37,7 @@ struct VerifyEmailView: View {
             BigButton(text: isLoading ? "One second..." : "Verify", canContinue: code.count >= 6 && !isLoading) {
                 verify()
             }
+            .padding(.bottom, 16)
         }
         .enableInjection()
         .padding(.horizontal, 16)
