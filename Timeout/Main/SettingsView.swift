@@ -7,7 +7,7 @@
 
 import SwiftUI
 import FamilyControls
-
+import Supabase
 
 struct SettingsView: View {
     
@@ -18,7 +18,12 @@ struct SettingsView: View {
     @Environment(ScreenTimeManager.self) private var screenTimeManager;
     
     @State private var position = 1.0
-    
+
+    @AppStorage("completedOnboarding") private var completedOnboarding = false
+    @State private var confirmSignOut = false
+
+
+
     func minutes(for position: Double) -> Int {
         position == 0 ? 1 : Int(position) * 5
     }
@@ -55,6 +60,22 @@ struct SettingsView: View {
                             Spacer()
                             Text(version)
                             
+                        }
+                    }
+
+                    Section("Account") {
+                        HStack {
+                            Button("Sign out", role: .destructive) {
+                                confirmSignOut = true
+                            }
+                            .confirmationDialog("Sign out of Timeout?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                                Button("Sign out", role: .destructive) {
+                                    Task {
+                                        try? await supabase.auth.signOut()
+                                        completedOnboarding = false
+                                    }
+                                }
+                            }
                         }
                     }
                 }
