@@ -43,10 +43,11 @@ struct nextScreenMainButton<Destination: View>: View {
                         title
                         )
                             .font(.headline)
-                            .foregroundStyle(.black)
-                            .controlSize(.extraLarge)
+
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
+
+                            .frame(height: 50)
+
                 }
                 .disabled(buttonBusy)
                 .navigationDestination(isPresented: $goNext, destination: { nextScreen })
@@ -56,10 +57,9 @@ struct nextScreenMainButton<Destination: View>: View {
                 } label: {
                     Text(title)
                         .font(.headline)
-                        .foregroundStyle(.black)
-                        .controlSize(.extraLarge)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
+                        .frame(height: 55)
+
                 }
                 .simultaneousGesture(TapGesture().onEnded({
                     onTap?()
@@ -68,9 +68,7 @@ struct nextScreenMainButton<Destination: View>: View {
             
         }
         
-        .buttonStyle(.glassProminent)
-        .tint(.white)
-        .buttonSizing(.flexible)
+        .buttonStyle(ChunkyButtonStyle())
         .padding(.horizontal, 16)
         .disabled(!canContinue)
             

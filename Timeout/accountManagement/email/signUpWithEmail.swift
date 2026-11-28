@@ -4,25 +4,39 @@ import Inject
 struct SignUpWithEmail: View {
     @ObserveInjection var inject
     @State private var email = ""
+    @State private var password = ""
+    @State private var passFocused = false
     var body: some View {
         
         VStack {
-            TextField("Email", text: $email)
-                .keyboardType(.emailAddress)
-                .textContentType(.emailAddress)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .padding(.horizontal, 16)
-                .frame(height: 56)
-                .background(Color(hex: 0x1B1B1B), in: RoundedRectangle(cornerRadius: 16))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                    .strokeBorder(Color(hex: 0x363636), lineWidth: 1)
-                )
+            VStack(spacing: 10) {
+                Text("Create your account") 
+                    .font(.custom("BricolageGrotesque-Bold", size: 28))
+
+                Text("Just a few details and we're ready to rock!")
+                    .font(.custom("BricolageGrotesque-light", size: 16))
+                    .foregroundStyle(Color(hex: 0x9c9c9c))
+                    
+            }
+            .padding(.bottom, 20)
+            
+            customTextField(label: "Email", placeholder: "imstudying@usetimeout.app", type: .email, text: $email)
+                .padding(.bottom, 16)
+            customTextField(label: "Password", placeholder: "iloveTimeout123!", placeholderEasterEgg: "Make sure it's secure!", type: .password, text: $password) { focused in
+                passFocused = focused
+            }
+                .padding(.bottom, 16)
+            if (passFocused) {
+                PasswordStrengthCard(password: password)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+            
+            BigButton(text: "Next") {}
+
         }
-        .font(.custom("BricolageGrotesque-Regular", size: 17))
-        .textFieldStyle(.plain)
-        .padding(.horizontal, 16)
+        .animation(.easeOut(duration: 0.2), value: password.count >= 8)
+        .animation(.easeOut(duration: 0.2), value: passFocused)
+        .padding(.horizontal,16)
         .enableInjection()
     }
 }
