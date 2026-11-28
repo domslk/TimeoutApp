@@ -342,6 +342,7 @@
 				2015ED0030B2E4FB002851C2 /* XCRemoteSwiftPackageReference "Inject" */,
 				204FE70230B48A6A005B38B1 /* XCRemoteSwiftPackageReference "lottie-spm" */,
 				20CD997830BAF39600FE9579 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				20CD998330BB731F00FE9579 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 201C908A30227FC700743945 /* Products */;
@@ -906,6 +907,14 @@
 			};
 			traits = (
 			);
+		};
+		20CD998330BB731F00FE9579 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
