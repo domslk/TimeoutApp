@@ -5,6 +5,7 @@ struct BigButton: View {
     @ObserveInjection var inject
     var text: String
     var onTap: (() -> Void)
+    var canContinue: Bool = true
     var body: some View {
         Button {
             onTap()
@@ -17,6 +18,7 @@ struct BigButton: View {
         }
 
         .buttonStyle(ChunkyButtonStyle())
+        .disabled(!canContinue)
         .enableInjection()
 
     }
