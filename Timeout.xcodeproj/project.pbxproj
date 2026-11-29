@@ -17,6 +17,7 @@
 		2062EAE83097CD1700B54093 /* MonitorExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2062EADD3097CD1700B54093 /* MonitorExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2097A4D330B2E8BC00280878 /* Inject in Frameworks */ = {isa = PBXBuildFile; productRef = 2097A4D230B2E8BC00280878 /* Inject */; };
 		20CD997A30BAF3D200FE9579 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 20CD997930BAF3D200FE9579 /* Supabase */; };
+		20CD9A6D30BC971900FE9579 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 20CD9A6C30BC971900FE9579 /* GoogleSignIn */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -141,6 +142,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2097A4D330B2E8BC00280878 /* Inject in Frameworks */,
+				20CD9A6D30BC971900FE9579 /* GoogleSignIn in Frameworks */,
 				204FE74C30B48B81005B38B1 /* Lottie in Frameworks */,
 				20CD997A30BAF3D200FE9579 /* Supabase in Frameworks */,
 			);
@@ -234,6 +236,7 @@
 				2097A4D230B2E8BC00280878 /* Inject */,
 				204FE74B30B48B81005B38B1 /* Lottie */,
 				20CD997930BAF3D200FE9579 /* Supabase */,
+				20CD9A6C30BC971900FE9579 /* GoogleSignIn */,
 			);
 			productName = Timeout;
 			productReference = 201C908930227FC700743945 /* Timeout.app */;
@@ -933,6 +936,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 20CD997830BAF39600FE9579 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		20CD9A6C30BC971900FE9579 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 20CD998330BB731F00FE9579 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

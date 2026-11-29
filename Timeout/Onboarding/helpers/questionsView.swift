@@ -57,6 +57,7 @@ struct questionsView: View {
                 }
                 
             }
+            .sensoryFeedback(.selection, trigger: selectedIDs)
         }
         .enableInjection()
        

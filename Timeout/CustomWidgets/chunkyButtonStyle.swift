@@ -32,6 +32,7 @@ struct ChunkyButtonStyle: ButtonStyle {
                 .padding(.bottom, depth)
                 .animation(.easeOut(duration: 0.08), value: pressed)
                 .animation(.easeOut(duration: 0.2), value: isEnabled)
+                .sensoryFeedback(.impact(weight: .medium), trigger: pressed) {_, new in new}
         }
     }
 }

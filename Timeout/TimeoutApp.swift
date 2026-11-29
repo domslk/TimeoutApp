@@ -7,10 +7,11 @@
 
 import SwiftUI
 import Inject
+import GoogleSignIn
 @main
 struct TimeoutApp: App {
     @ObserveInjection var inject
-    @State private var screenTimeManager = ScreenTimeManager();
+    @State private var screenTimeManager = ScreenTimeManager()
     @State private var onboardingAnswers = OnboardingAnswers()
     init() {
         #if DEBUG
@@ -23,6 +24,9 @@ struct TimeoutApp: App {
                 .preferredColorScheme(.dark)
                 .environment(screenTimeManager)
                 .environment(onboardingAnswers)
+                .onOpenURL { url in
+                    GIDSignIn.sharedInstance.handle(url)
+                }
 
         }
         

@@ -30,8 +30,11 @@ struct QuestionScreen<Content: View, NextScreen: View>: View {
     var body: some View {
         VStack {
             VStack(spacing: 50) {
+
                 VStack(spacing: 10) {
+
                     if let lottieIcon {
+
                          LottieView(animation: .named(lottieIcon))
                             .playing(loopMode: .loop)
                             .resizable()
@@ -57,6 +60,7 @@ struct QuestionScreen<Content: View, NextScreen: View>: View {
                 .padding(.top, 60)
 
                 content
+
             }
             
             

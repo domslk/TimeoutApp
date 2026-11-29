@@ -4,6 +4,19 @@
 <dict>
 	<key>CFBundleGetInfoString</key>
 	<string></string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.1057931386445-32bpeb8jpsfnpglsetdts0h86kmc9h43</string>
+			</array>
+		</dict>
+	</array>
+	<key>GIDClientID</key>
+	<string>1057931386445-32bpeb8jpsfnpglsetdts0h86kmc9h43.apps.googleusercontent.com</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>BricolageGrotesque-Bold.ttf</string>
