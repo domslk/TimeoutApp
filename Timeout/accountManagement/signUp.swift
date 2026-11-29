@@ -1,7 +1,8 @@
 import SwiftUI
 import Inject
 import Lottie
-
+import AuthenticationServices
+import GoogleSignIn
 
 struct SignUp: View {
     @ObserveInjection var inject
@@ -12,6 +13,11 @@ struct SignUp: View {
     @State private var password = ""
     @State private var repeatPassword = ""
     // =============================================
+
+    @AppStorage("completedOnboarding") private var completedOnboarding = false
+
+    @State private var socialError: String?
+
 
 
     var body: some View {
@@ -28,17 +34,30 @@ struct SignUp: View {
 
             Text("Review your flashcards\nto unlock scrolling.")
                 .multilineTextAlignment(.center)
-                .font(.custom("BricolageGrotesque-Normal", size: 16))
+                .font(.custom("BricolageGrotesque-Regular", size: 16))
                 .foregroundStyle(.gray)
                 .padding(.bottom, 50)
 
 
             VStack(spacing: 10) {
-                signInWithAppleButton(action: {})
+                signInWithAppleButton(action: {
+                    socialSignIn { try await socialAuth.shared.signInWithApple() }
+                })
                 .padding(.horizontal, 16)
-                signInWithGoogleButton(action: {})
+                signInWithGoogleButton(action: {
+                    socialSignIn {
+                        try await socialAuth.shared.signInWithGoogle()
+                    }
+                })
                 .padding(.horizontal, 16)
                 
+                if let socialError {
+                    Text(socialError)
+                        .font(.custom("BricolageGrotesque-Regular", size: 13))
+                        .foregroundStyle(.red)
+                        .padding(.horizontal, 16)
+                }
+
                 OrDivider()
                     .padding(.horizontal, 16)
                     .padding(.bottom, 16)
@@ -66,5 +85,19 @@ struct SignUp: View {
         .enableInjection()
     }
 
+    func socialSignIn(action: @escaping () async throws -> Void){
+        Task {
+            socialError = nil
 
+            do {
+                try await action()
+                completedOnboarding = true
+            } catch {
+                if (error as? ASAuthorizationError)?.code == .canceled { return }
+                if (error as? GIDSignInError)?.code == .canceled { return }
+
+                socialError = error.localizedDescription
+            }
+        }
+    }
 }

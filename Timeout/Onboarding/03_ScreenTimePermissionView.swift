@@ -15,6 +15,7 @@ struct ScreenTimePermissionView: View {
     
     var body: some View {
         VStack {
+
             QuestionScreen(
                 lottieIcon: "hourglass",
                 title: "First, you need to approve screen time",
@@ -27,11 +28,13 @@ struct ScreenTimePermissionView: View {
                 },
                 content: {}
             )
+
         }
+        .frame(maxHeight: .infinity)
         .enableInjection()
         
     }
-        
+    
 
     func requestScreenTimeAndReturnSuccess() async -> Bool{
         await screenTimeManager.requestPermission()

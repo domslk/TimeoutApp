@@ -54,6 +54,7 @@ struct VerifyEmailView: View {
 
             do {
                 try await supabase.auth.verifyOTP(email: email, token: code, type: .signup)
+                
                 completedOnboarding = true
 
             } catch {
