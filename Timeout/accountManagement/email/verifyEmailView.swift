@@ -6,12 +6,14 @@ import Supabase
 struct VerifyEmailView: View {
     @ObserveInjection var inject
     @AppStorage("completedOnboarding") private var completedOnboarding = false
-
+    @Environment(OnboardingAnswers.self) private var onboardingAnswers
     let email: String
         
     @State private var code = ""
     @State private var isLoading = false
     @State private var errorText: String?
+
+
     var body: some View {
         
 
@@ -54,7 +56,7 @@ struct VerifyEmailView: View {
 
             do {
                 try await supabase.auth.verifyOTP(email: email, token: code, type: .signup)
-                
+                try await onboardingAnswers.save()
                 completedOnboarding = true
 
             } catch {
