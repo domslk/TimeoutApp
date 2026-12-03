@@ -6,28 +6,17 @@
 //
 
 import SwiftUI
-
+import Inject
 struct HomeView: View {
     @Environment(ScreenTimeManager.self) private var screenTimeManager;
-
     @Environment(\.scenePhase) private var scenePhase;
-    
+    @ObserveInjection private var inject
     var body: some View {
         NavigationStack {
             VStack(spacing: 60) {
                 Text(!screenTimeManager.areAppsLocked ? "You're not locked!... yet" : "You're locked!")
                     .font(.largeTitle)
                     .multilineTextAlignment(.center)
-                
-                    .toolbar(content: {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button {
-                                // do something
-                            } label: {
-                                Image(systemName: "gearshape")
-                            }
-                        }
-                    })
                 
                 if (!screenTimeManager.isMonitoring) {
                     Button {
@@ -47,6 +36,7 @@ struct HomeView: View {
                     }
                 }
                 
+                
                  
                 
             }.onChange(of: scenePhase) {_, phase in
@@ -55,11 +45,21 @@ struct HomeView: View {
                 }
                 
             }
+            .toolbar {
+                if screenTimeManager.isMonitoring {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            screenTimeManager.stopMonitoring()
+                        } label: {
+                            Image(systemName: "xmark")
+                        }
+                    }
+                }
+                
+            }
 
-            
-            
-            
         }
+        .enableInjection()
         
         
         
