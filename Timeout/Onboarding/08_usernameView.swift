@@ -1,5 +1,7 @@
 import Inject
 import SwiftUI
+import Supabase 
+
 
 struct UsernameView: View {
   @Environment(OnboardingAnswers.self) private var onboardingAnswers
@@ -13,14 +15,29 @@ struct UsernameView: View {
       QuestionScreen(
         title: "Set your username",
         subtitle: "How do you want to appear on Timeout?",
-        onContinue: {
-          onboardingAnswers.username = username
-        },
         canContinue: !username.isEmpty,
+        doBeforeContinuing: {
+          do {
+            isAvailable = try await supabase.rpc("check_username_availability", params: ["p_username": username])
+          .execute()
+          .value
+          if isAvailable == true {
+            onboardingAnswers.username = username
+          }
+          return isAvailable ?? false
+          } catch {
+            print("Username check failed: ", error)
+            return false
+          }
+        },
         nextScreen: {
           SignUp()
         },
         content: {
+          if isAvailable == false {
+            Text("This username is not available")
+              .foregroundStyle(.red)
+          }
           customTextField(
             label: "Enter your username here",
             placeholder: "johnstudy",
@@ -34,6 +51,9 @@ struct UsernameView: View {
         }
       )
       .padding(.bottom, 16)
+      .onChange(of: username) {
+        isAvailable = nil
+      }
     }
     .enableInjection()
   }
