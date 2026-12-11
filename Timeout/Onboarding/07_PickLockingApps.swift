@@ -31,7 +31,7 @@ struct PickLockingApps: View {
                 customButtonText: "Select apps",
                 doBeforeContinuing: appSelection,
                 nextScreen: {
-                    SignUp()
+                    UsernameView()
                 },
                 content: {}
             )

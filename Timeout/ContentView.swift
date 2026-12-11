@@ -19,7 +19,11 @@ struct ContentView: View {
             TabView {
                 HomeView()
                     .tabItem {
-                        Label("Home", systemImage: "house")
+                        Label("Today", systemImage: "clock")
+                    }
+                StacksView()
+                    .tabItem {
+                        Label("Stacks", systemImage: "square.2.layers.3d")
                     }
                 ProfileView()
                     .tabItem {

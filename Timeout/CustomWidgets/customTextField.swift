@@ -33,6 +33,9 @@ struct customTextField: View {
     var label: String? = nil
     var placeholder: String
     var placeholderEasterEgg: String?
+    var prefix: String?
+    var autoCorrect: Bool = true
+    var autoCapital: Bool = true
 
     private var currentPlaceholder: String {
         isFocused ? (placeholderEasterEgg ?? placeholder) : placeholder
@@ -56,11 +59,16 @@ struct customTextField: View {
                     .padding(.leading, 5)
             }
             HStack {
+                if let prefix {
+                    Text(prefix)
+                        .foregroundStyle(Color(hex: 0x8A8A8A))
+                        .fixedSize()
+                }
                 field
                     .keyboardType(type.keyboard)
                     .textContentType(type.contentType)
-                    .textInputAutocapitalization(type == .text ? .sentences : .never)
-                    .autocorrectionDisabled(type != .text)
+                    .textInputAutocapitalization((type == .text && autoCapital == true ) ? .sentences : .never)
+                    .autocorrectionDisabled(type != .text || autoCorrect == false)
                     .focused($isFocused)
 
                 if (type == .password) {
