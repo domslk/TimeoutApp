@@ -27,6 +27,10 @@ struct SettingsView: View {
     func minutes(for position: Double) -> Int {
         position == 0 ? 1 : Int(position) * 5
     }
+
+    func position(for minutes: Double) -> Double {
+        minutes == 1 ? 0 : max(min(Double(minutes) / 5, 12), 0)
+    } 
     
     var body: some View {
         @Bindable var screenTimeManager = screenTimeManager;
@@ -43,13 +47,14 @@ struct SettingsView: View {
                         VStack(spacing: 10) {
                             let m = minutes(for: position)
                             Text("Lock every \(m) \(m == 1 ? "minute" : "minutes")")
-                            Slider(value: $position, in: 0...12, step: 1)
-                                .onChange(of: position) {
+                            Slider(value: $position, in: 0...12, step: 1) {isEditing in
+                                if (!isEditing) {
                                     screenTimeManager.timeToLock = minutes(for: position)
                                     screenTimeManager.startMonitoring()
                                 }
+                            }   
                                 .onAppear() {
-                                    position = Double(screenTimeManager.timeToLock)
+                                    position = position(for: Double(screenTimeManager.timeToLock))
                                 }
                         }
                         
