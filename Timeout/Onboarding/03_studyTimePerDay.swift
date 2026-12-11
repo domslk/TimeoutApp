@@ -24,7 +24,7 @@ struct studyTimePerDay: View {
                 },
                 canContinue: !selectedIDs.isEmpty,
                 nextScreen: {
-                    ScreenTimePermissionView()
+                    DailyGoalView()
                 },
                 content: {
                     questionsView(questions: Self.questionsList, selectedIDs: $selectedIDs)

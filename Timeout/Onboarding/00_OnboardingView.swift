@@ -38,7 +38,7 @@ struct OnboardingView: View {
             
             VStack(spacing: 30) {
                 nextScreenMainButton(title: "Let's go!") {
-                    phoneTimePerDay()
+                    NameView()
                     //ScreenTimePermissionView()
                 }
                 

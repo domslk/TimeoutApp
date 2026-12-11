@@ -6,27 +6,38 @@
 //
 
 import SwiftUI
-
+import Inject
 struct ProfileView: View {
     @State private var showSettings = false;
-    
+    @ObserveInjection private var inject
     
     var body: some View {
         NavigationStack {
-            Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-                .toolbar() {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            showSettings = true;
-                        } label: {
-                             Image(systemName: "gearshape")
-                        }
-                    }
+            HStack {
+                Text("Profile")
+                    .font(.custom("BricolageGrotesque-Bold", size: 36))
+                Spacer()
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "gearshape.fill")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(.primary)
+                        .frame(width: 44, height: 44)
                 }
-                .sheet(isPresented: $showSettings) {
-                    SettingsView()
-                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 16)
+            Spacer()
+            Text("Hello world")
+            Spacer()
         }
+        .toolbar(.hidden, for: .navigationBar)
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
+        }
+        .enableInjection()
         
     }
         

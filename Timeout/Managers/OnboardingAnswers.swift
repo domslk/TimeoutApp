@@ -5,17 +5,26 @@ import Supabase
 class OnboardingAnswers {
     var phoneTimePerDay: String? = nil
     var studyTimePerDay: String? = nil
-
+    var dailyStudyGoal: Int? = nil
+    var cardsToUnlock: Int? = nil
+    var name: String? = nil
+    var username: String? = nil
     private struct UsersDataRow: Encodable {
         let id: UUID
         let phoneTimePerDay: String?
         let studyTimePerDay: String?
-
-
+        let dailyStudyGoal: Int?
+        let cardsToUnlock: Int?
+        let name: String?
+        let username: String?
         enum CodingKeys: String, CodingKey {
             case id
             case phoneTimePerDay = "time_spent_on_device_per_day"
             case studyTimePerDay = "time_spent_studying_per_day"
+            case dailyStudyGoal = "daily_goal_study_minutes"
+            case cardsToUnlock = "cards_to_unlock"
+            case name = "display_name"
+            case username = "username"
         }
     }
 
@@ -25,7 +34,11 @@ class OnboardingAnswers {
         let row = UsersDataRow(
             id: userId,
             phoneTimePerDay: phoneTimePerDay,
-            studyTimePerDay: studyTimePerDay
+            studyTimePerDay: studyTimePerDay,
+            dailyStudyGoal: dailyStudyGoal,
+            cardsToUnlock: cardsToUnlock,
+            name: name,
+            username: username
         )
 
         try await supabase.from("users_data").upsert(row).execute()

@@ -33,6 +33,10 @@ class ScreenTimeManager {
     var isMonitoring = false {
         didSet {defaults?.set(isMonitoring, forKey: "isMonitoringOn")}
     }
+
+    var cardsToUnlock = 5 {
+        didSet {defaults?.set(cardsToUnlock, forKey: "cardsToUnlock")}
+    }
     
     
     var isPreview: Bool
@@ -44,6 +48,7 @@ class ScreenTimeManager {
         areAppsLocked = defaults?.bool(forKey: "areAppsLocked") ?? false;
         isMonitoring = defaults?.bool(forKey: "isMonitoringOn") ?? false;
         getTimeToLock()
+        getCardsToUnlock()
     }
     
     func getTimeToLock() {
@@ -53,6 +58,11 @@ class ScreenTimeManager {
     
     func refreshLockState() {
         areAppsLocked = defaults?.bool(forKey: "areAppsLocked") ?? false
+    }
+
+    func getCardsToUnlock() {
+        let saved = defaults?.integer(forKey: "cardsToUnlock") ?? 0
+        cardsToUnlock = saved == 0 ? 5 : saved  
     }
     
     func requestPermission() async {
