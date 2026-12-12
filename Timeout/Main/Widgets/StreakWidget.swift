@@ -2,7 +2,7 @@ import SwiftUI
 import Inject
 
 struct StreakWidget: View {
-    let streak: Int
+    let streak: String
 
     @ObserveInjection private var inject
     var body: some View {
@@ -16,12 +16,6 @@ struct StreakWidget: View {
         .font(.custom("BricolageGrotesque-SemiBold", size: 18))
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .background(
-            Capsule().fill(Color.white.opacity(0.1))
-        )
-        .overlay(
-            Capsule().strokeBorder(Color.white.opacity(0.15), lineWidth: 1)
-        )
         .enableInjection()
     }
 }

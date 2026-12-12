@@ -27,28 +27,25 @@ struct ProfileView: View {
     @Environment(UserData.self) private var userData
     var body: some View {
         NavigationStack {
-            HStack {
-                Text("Profile")
-                    .font(.custom("BricolageGrotesque-Bold", size: 36))
+            ScrollView {
+                ProfileHeader(name: userData.name ?? "Timeout user", username: "@\(userData.username ?? "user")")
+                    .padding(.bottom, 16)
+                QuickStats(streak: userData.streak, bestStreak: userData.bestStreak, learningTimeThisWeek: formatMinutes(userData.learningTimeThisWeekMinutes))
                 Spacer()
-                Button {
-                    showSettings = true
-                } label: {
-                    Image(systemName: "gearshape.fill")
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(.primary)
-                        .frame(width: 44, height: 44)
-                }
-                .buttonStyle(.plain)
             }
-            .padding(.horizontal, 16)
             .padding(.top, 16)
-            ProfileHeader(name: userData.name ?? "Timeout user", username: "@\(userData.username ?? "user")")
-                .padding(.bottom, 16)
-            QuickStats(streak: userData.streak, bestStreak: userData.bestStreak, learningTimeThisWeek: formatMinutes(userData.learningTimeThisWeekMinutes))
-            Spacer()
+            .navigationTitle("Profile")
+            .toolbarTitleDisplayMode(.inlineLarge)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                    }
+                }
+            }
         }
-        .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
@@ -119,10 +116,7 @@ struct ProfileView: View {
             }
             .frame(maxWidth: .infinity)
         }
-
-
     }
-
 
 
         

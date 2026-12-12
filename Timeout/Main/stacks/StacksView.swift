@@ -29,7 +29,7 @@ struct StacksView: View {
     var body: some View {
         NavigationStack {
             VStack {
-                HStack {
+                /* HStack {
                     Text("Stacks")
                         .font(.custom("BricolageGrotesque-Bold", size: 36))
                     Spacer()
@@ -43,7 +43,7 @@ struct StacksView: View {
                 }
                 .padding(.top, 16)
                 .padding(.horizontal, 16)
-
+ */
                 ScrollView {
                     VStack {
                         ForEach (stacks) { stack in
@@ -59,11 +59,20 @@ struct StacksView: View {
                             }
                             .buttonStyle(.plain)
                         }
-
-                        
                     }
                     .enableInjection()
                     
+                }
+                .navigationTitle("Stacks")
+                .toolbarTitleDisplayMode(.inlineLarge)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showCreateStack = true
+                        } label: {
+                            Image(systemName: "plus")
+                        }
+                    }
                 }
                 .padding(.horizontal, 16)
                 .refreshable {
@@ -77,7 +86,6 @@ struct StacksView: View {
                         .presentationDetents([.height(260)])
                 }
             }
-            .toolbar(.hidden, for: .navigationBar)
         }
     }
 
