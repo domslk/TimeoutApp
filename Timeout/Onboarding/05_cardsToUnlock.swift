@@ -18,7 +18,7 @@ struct CardsToUnlockView: View {
                 },
                 canContinue: cardCount > 0,
                 nextScreen: {
-                    ScreenTimePermissionView()
+                    LockingTime()
                 },
                 content: {
                     SlidePicker(maxNumber: 20, unit: "cards", currentNumber: $cardCount)

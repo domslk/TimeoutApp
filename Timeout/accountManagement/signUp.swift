@@ -16,7 +16,7 @@ struct SignUp: View {
 
     @AppStorage("completedOnboarding") private var completedOnboarding = false
     @Environment(OnboardingAnswers.self) private var onboardingAnswers
-
+    @Environment(UserData.self) private var userData
     @State private var socialError: String?
 
 
@@ -93,6 +93,8 @@ struct SignUp: View {
             do {
                 try await action()
                 try await onboardingAnswers.save()
+                userData.name = onboardingAnswers.name
+                userData.username = onboardingAnswers.username
                 completedOnboarding = true
             } catch {
                 if (error as? ASAuthorizationError)?.code == .canceled { return }

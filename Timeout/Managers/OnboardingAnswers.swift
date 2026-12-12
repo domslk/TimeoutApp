@@ -7,6 +7,7 @@ class OnboardingAnswers {
     var studyTimePerDay: String? = nil
     var dailyStudyGoal: Int? = nil
     var cardsToUnlock: Int? = nil
+    var lockingTime: Int? = nil
     var name: String? = nil
     var username: String? = nil
     private struct UsersDataRow: Encodable {
@@ -15,6 +16,7 @@ class OnboardingAnswers {
         let studyTimePerDay: String?
         let dailyStudyGoal: Int?
         let cardsToUnlock: Int?
+        let lockingTime: Int?
         let name: String?
         let username: String?
         enum CodingKeys: String, CodingKey {
@@ -23,6 +25,7 @@ class OnboardingAnswers {
             case studyTimePerDay = "time_spent_studying_per_day"
             case dailyStudyGoal = "daily_goal_study_minutes"
             case cardsToUnlock = "cards_to_unlock"
+            case lockingTime = "minutes_until_lock"
             case name = "display_name"
             case username = "username"
         }
@@ -37,6 +40,7 @@ class OnboardingAnswers {
             studyTimePerDay: studyTimePerDay,
             dailyStudyGoal: dailyStudyGoal,
             cardsToUnlock: cardsToUnlock,
+            lockingTime: lockingTime,
             name: name,
             username: username
         )
