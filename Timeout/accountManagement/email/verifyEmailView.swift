@@ -7,6 +7,7 @@ struct VerifyEmailView: View {
     @ObserveInjection var inject
     @AppStorage("completedOnboarding") private var completedOnboarding = false
     @Environment(OnboardingAnswers.self) private var onboardingAnswers
+    @Environment(UserData.self) private var userData
     let email: String
         
     @State private var code = ""
@@ -26,7 +27,6 @@ struct VerifyEmailView: View {
                 .foregroundStyle(Color(hex: 0x9c9c9c))
                 .padding(.bottom, 20)
 
-            //customTextField(label: "code", placeholder: "123456", type: .number, text: $code)
             CodeField(code: $code)
             if let errorText {
                 Text(errorText)
@@ -57,6 +57,8 @@ struct VerifyEmailView: View {
             do {
                 try await supabase.auth.verifyOTP(email: email, token: code, type: .signup)
                 try await onboardingAnswers.save()
+                userData.name = onboardingAnswers.name
+                userData.username = onboardingAnswers.username
                 completedOnboarding = true
 
             } catch {

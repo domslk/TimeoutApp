@@ -9,33 +9,43 @@ import SwiftUI
 
 struct ContentView: View {
     @AppStorage("completedOnboarding") private var completedOnboarding = false
+    @Environment(UserData.self) private var userData
+    @Environment(ScreenTimeManager.self) private var screenTimeManager
+    @Environment(\.scenePhase) private var scenePhase
     var isPreview: Bool = false;
     
     init(isPreview: Bool = false) {
         self.isPreview = isPreview;
     }
     var body: some View {
-        if completedOnboarding || isPreview {
-            TabView {
-                HomeView()
-                    .tabItem {
-                        Label("Today", systemImage: "clock")
-                    }
-                StacksView()
-                    .tabItem {
-                        Label("Stacks", systemImage: "square.2.layers.3d")
-                    }
-                ProfileView()
-                    .tabItem {
-                        Label("Profile", systemImage: "person")
-                    }
+        Group {
+            if completedOnboarding || isPreview {
+                TabView {
+                    HomeView()
+                        .tabItem {
+                            Label("Today", systemImage: "clock")
+                        }
+                    StacksView()
+                        .tabItem {
+                            Label("Stacks", systemImage: "square.2.layers.3d")
+                        }
+                    ProfileView()
+                        .tabItem {
+                            Label("Profile", systemImage: "person")
+                        }
+                }
+                
+            } else {
+                NavigationStack {
+                    OnboardingView();
+                }
+                
             }
-            
-        } else {
-            NavigationStack {
-                OnboardingView();
+        }
+        .onChange(of: scenePhase, initial: true){_,phase in 
+            if (phase == .active && completedOnboarding) {
+                Task { await userData.pullData(screenTime: screenTimeManager) }
             }
-            
         }
         
     }

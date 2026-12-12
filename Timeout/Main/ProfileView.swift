@@ -10,7 +10,7 @@ import Inject
 struct ProfileView: View {
     @State private var showSettings = false;
     @ObserveInjection private var inject
-    @Environment(OnboardingAnswers.self) private var onboardingAnswers
+    @Environment(UserData.self) private var userData
     var body: some View {
         NavigationStack {
             HStack {
@@ -29,7 +29,7 @@ struct ProfileView: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 16)
-            ProfileHeader(name: onboardingAnswers.name ?? "Timeout user", username: "@\(onboardingAnswers.username ?? "user")")
+            ProfileHeader(name: userData.name ?? "Timeout user", username: "@\(userData.username ?? "user")")
             
             Spacer()
         }
