@@ -1,3 +1,4 @@
 {
-    "sweetpad.build.xcodeWorkspacePath": "Timeout.xcodeproj/project.xcworkspace"
+    "sweetpad.build.xcodeWorkspacePath": "Timeout.xcodeproj/project.xcworkspace",
+    "editor.minimap.showMarkSectionHeaders": true
 }
