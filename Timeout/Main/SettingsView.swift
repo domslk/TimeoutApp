@@ -80,6 +80,8 @@ struct SettingsView: View {
                                 Button("Sign out", role: .destructive) {
                                     Task {
                                         try? await supabase.auth.signOut()
+                                        userData.name = nil
+                                        userData.username = nil
                                         completedOnboarding = false
                                     }
                                 }
