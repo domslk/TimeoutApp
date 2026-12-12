@@ -18,6 +18,24 @@ class UserData {
         }
     }
 
+    var streak: String = "0" {
+        didSet{
+            defaults?.set(streak, forKey: "userdata_streak")
+        }
+    }
+
+    var bestStreak: String = "0" {
+        didSet{
+            defaults?.set(bestStreak, forKey: "userdata_beststreak")
+        }
+    }
+
+    var learningTimeThisWeekMinutes: Int = 0 {
+        didSet{
+            defaults?.set(learningTimeThisWeekMinutes, forKey: "userdata_learningtimethisweekminutes")
+        }
+    }
+
     init() {
         name = defaults?.string(forKey: "userdata_name")
         username = defaults?.string(forKey: "userdata_username")
@@ -34,6 +52,18 @@ class UserData {
             case username
             case lockingTime = "minutes_until_lock"
         }
+    }
+
+    private struct Streaks: Decodable {
+        let current_streak: Int
+        let best_streak: Int
+    }
+
+    struct StudyTime: Decodable {
+        let today_minutes: Int
+        let week_minutes: Int
+        let month_minutes: Int
+        let year_minutes: Int
     }
 
     func pullData(screenTime: ScreenTimeManager) async {
@@ -54,6 +84,23 @@ class UserData {
                 screenTime.timeToLock = t
                 screenTime.startMonitoring()
             }
+
+            let streaks: Streaks = try await supabase
+                                    .rpc("get_streaks", params: ["tz": TimeZone.current.identifier])
+                                    .single()
+                                    .execute()
+                                    .value
+
+            streak = String(streaks.current_streak)
+            bestStreak = String(streaks.best_streak)
+
+            let studyTime: StudyTime = try await supabase
+                                    .rpc("get_study_time", params: ["tz": TimeZone.current.identifier])
+                                    .single()
+                                    .execute()
+                                    .value
+
+            learningTimeThisWeekMinutes = studyTime.week_minutes
         } catch {
             print("Failed to pull data from database: ", error)
         }
