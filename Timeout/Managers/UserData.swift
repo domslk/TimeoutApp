@@ -4,7 +4,6 @@ import Supabase
 @MainActor
 @Observable
 class UserData {
-
     let defaults = UserDefaults(suiteName: "group.com.currentapps.timeout")
     
     
@@ -59,6 +58,7 @@ class UserData {
             print("Failed to pull data from database: ", error)
         }
     }
+
     func updateName(_ newName: String) async throws {
         let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
